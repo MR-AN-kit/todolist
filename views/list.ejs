@@ -1,0 +1,40 @@
+<%- include("header") -%>
+
+<div class="box" id="heading">
+  <p><%= listTitle %></p>
+</div>
+
+<div class="box">
+  <!-- for(var i=0; i<theItems.length; i++){  
+    <p> theItems[i].name </p> -->
+  <% theItems.forEach(item =>{ %>
+    <form action="/delete" method="post">
+      <div class="item">
+        <input type="checkbox" name="checkbox" value=<%= item._id %> onChange="this.form.submit()">
+        <p><%=item.name%></p>
+      </div>
+      <input type="hidden" name="listName" value="<%= listTitle %>"></input>
+    </form>
+  <%}) %>
+
+<form class="item" action="/" method="post">
+  <input type="text" name="newItem" placeholder="New Item" autocomplete="off">
+  <button type="submit" name="list" value= <%= listTitle %> >+</button>
+</form>
+</div>
+    
+    <!-- <ul>
+    <% for(var i=0; i<theItems.length; i++){  %>
+      <li><%= theItems[i] %></li>
+      <%} %>
+    </ul>
+    
+    <form action="/" method="post">
+      <input type="text" name="newItem">
+      <button type="submit" name="Button">Submit</button>
+    </form> -->
+    
+<%- include("footer") -%>
+
+
+  
